@@ -12,7 +12,6 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import static jdk.nashorn.internal.objects.NativeObject.keys;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 
 /**
@@ -21,13 +20,14 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
  */
 public class TokenUtils {
 
-    //private final String ACCESS_TOKEN_SECRET;
-    private final static String ACCESS_TOKEN_SECRET = "B8vuaNNBy4xDdufPhq8968kdnoxgGYvI";
+    // La clave ya no vive en el código: la carga JwtSecretConfig al arrancar,
+    // desde la variable de entorno JWT_SECRET (ver README.md).
+    private static String ACCESS_TOKEN_SECRET;
     private final static Long ACCESS_TOKEN_VALIDITY_SECONDS = 2_592_000L;
 
-//    public TokenUtils(String secretKey) {
-//        this.ACCESS_TOKEN_SECRET = secretKey;
-//    }
+    static void setSecret(String secret) {
+        ACCESS_TOKEN_SECRET = secret;
+    }
 
     public static String createToken(String nombre, String email) {
         long expirationTime = ACCESS_TOKEN_VALIDITY_SECONDS * 1000;

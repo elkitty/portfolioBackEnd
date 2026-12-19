@@ -1,7 +1,5 @@
 package com.portfolio.api;
 
-import com.portfolio.api.Security.KeyGenerator;
-import com.portfolio.api.Security.TokenUtils;
 import java.util.Arrays;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -17,14 +15,6 @@ public class ApiRestApplication {
     
     public static void main(String[] args) {
         SpringApplication.run(ApiRestApplication.class, args);
-        
-        KeyGenerator keyGenerator = new KeyGenerator();
-        
-        String secretKey = keyGenerator.generateSecretKey(32);
-        System.out.println("Secret Key: " + secretKey);
-        
-        //TokenUtils tokenUtils = new TokenUtils(secretKey);
-        
     }
 
 //    @Bean
