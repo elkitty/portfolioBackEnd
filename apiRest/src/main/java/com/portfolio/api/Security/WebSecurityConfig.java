@@ -4,6 +4,7 @@ import com.portfolio.api.Controller.AuthController;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import static org.springframework.security.config.Customizer.withDefaults;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
@@ -39,6 +40,10 @@ public class WebSecurityConfig {
             .addFilter(jwtAuthenticationFilter)
             .authorizeRequests()
                 .antMatchers("/logout").permitAll()
+                // Leer es público: cualquiera puede ver el portfolio sin token.
+                // Crear, editar y borrar siguen pidiendo login.
+                .antMatchers(HttpMethod.GET, "/**").permitAll()
+                .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .anyRequest().authenticated()
                 .and()
             .build();
