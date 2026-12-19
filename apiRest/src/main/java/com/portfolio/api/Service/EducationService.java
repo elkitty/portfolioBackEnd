@@ -1,5 +1,6 @@
 package com.portfolio.api.Service;
 
+import com.portfolio.api.Excepcion.ResourceNotFoundException;
 import com.portfolio.api.Model.Education;
 import com.portfolio.api.Repository.EducationRepository;
 import java.util.List;
@@ -25,8 +26,17 @@ public class EducationService {
         return educationRepository.findAll();
     }
     
-    public Education updateEducation(Education education){
-        return educationRepository.save(education);
+    // Igual que ExperienceService.updateExperience: busca la fila por id,
+    // cambia sus campos y recién ahí guarda. Así nunca crea una fila nueva.
+    public Education updateEducation(Integer id, Education education){
+        Education existing = educationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Education not found with id: " + id));
+        existing.setSchool(education.getSchool());
+        existing.setTitle(education.getTitle());
+        existing.setStart(education.getStart());
+        existing.setEnd(education.getEnd());
+        existing.setUrlImage(education.getUrlImage());
+        return educationRepository.save(existing);
     }
     
     public void deleteEducation(Integer id){

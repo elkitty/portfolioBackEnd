@@ -40,8 +40,8 @@ public class EducationController {
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Education> updateEducation(@RequestBody Education education) {
-        Education updateEducation = eS.updateEducation(education);
+    public ResponseEntity<Education> updateEducation(@PathVariable("id") Integer id, @RequestBody Education education) {
+        Education updateEducation = eS.updateEducation(id, education);
         return new ResponseEntity<>(updateEducation, HttpStatus.OK);
     }
     
