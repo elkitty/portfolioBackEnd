@@ -1,5 +1,6 @@
 package com.portfolio.api.Service;
 
+import com.portfolio.api.Excepcion.ResourceNotFoundException;
 import com.portfolio.api.Model.Skill;
 import com.portfolio.api.Repository.SkillsRepository;
 import java.util.List;
@@ -25,8 +26,15 @@ public class SkillsService {
         return skillsRepository.findAll();
     }
     
-    public Skill updateSkills(Skill skills){
-        return skillsRepository.save(skills);
+    // Igual que Educación: busca la fila por id, cambia sus campos y recién
+    // ahí guarda. Así editar nunca crea una fila nueva.
+    public Skill updateSkills(Integer id, Skill skills){
+        Skill existing = skillsRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Skill not found with id: " + id));
+        existing.setNombre(skills.getNombre());
+        existing.setFoto(skills.getFoto());
+        existing.setPorcentaje(skills.getPorcentaje());
+        return skillsRepository.save(existing);
     }
     
     public void deleteSkills(Integer id){

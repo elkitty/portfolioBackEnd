@@ -39,9 +39,9 @@ public class SkillsController {
         return new ResponseEntity<>(skillss, HttpStatus.OK);
     }
 
-    @PutMapping("/update")
-    public ResponseEntity<Skill> updateSkills(@RequestBody Skill skills) {
-        Skill updateSkills = sS.updateSkills(skills);
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Skill> updateSkills(@PathVariable("id") Integer id, @RequestBody Skill skills) {
+        Skill updateSkills = sS.updateSkills(id, skills);
         return new ResponseEntity<>(updateSkills, HttpStatus.OK);
     }
 
