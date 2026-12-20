@@ -38,6 +38,7 @@ public class ProjectService {
         existing.setDescription(project.getDescription());
         existing.setYear(project.getYear());
         existing.setUrl(project.getUrl());
+        existing.setDemoUrl(project.getDemoUrl());
         existing.setUrlImage(project.getUrlImage());
         return projectRepository.save(existing);
     }

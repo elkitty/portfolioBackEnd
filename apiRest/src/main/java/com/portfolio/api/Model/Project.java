@@ -34,8 +34,11 @@ public class Project {
     // Año del proyecto; 0 si no se cargó.
     private int year;
 
-    // Link al repo o a la demo (opcional).
+    // Link al repo de GitHub (opcional).
     private String url;
+
+    // Link al sitio publicado / demo en vivo (opcional).
+    private String demoUrl;
 
     // Imagen o captura (opcional).
     private String urlImage;

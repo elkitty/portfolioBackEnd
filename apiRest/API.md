@@ -345,7 +345,8 @@ Una sola experiencia. Si no existe: `404`. (Es la única sección que tiene este
 | `name` | texto | `"Portfolio"` | |
 | `description` | texto largo | `"Este portfolio"` | Sin límite de largo. |
 | `year` | número entero | `2022` | `0` si no se cargó. |
-| `url` | texto | `"https://github.com/..."` | Link al repo o a la demo. Opcional. |
+| `url` | texto | `"https://github.com/..."` | Link al repo de GitHub. Opcional. |
+| `demoUrl` | texto | `"https://bankify.vercel.app"` | Link al sitio publicado o a la demo. Opcional. |
 | `urlImage` | texto | `""` | Captura. Opcional. |
 
 Proyectos es la única sección que **no** trae `persona` en la respuesta.
@@ -355,20 +356,20 @@ Proyectos es la única sección que **no** trae `persona` en la respuesta.
 ```json
 [
   { "id": 1, "name": "Portfolio", "description": "Este portfolio", "year": 2022,
-    "url": "https://github.com/elkitty/portfolioBackEnd", "urlImage": "" }
+    "url": "https://github.com/elkitty/portfolioBackEnd", "demoUrl": "", "urlImage": "" }
 ]
 ```
 
 ### `POST /projects` (con token) → `201`
 
 ```json
-{ "name": "Job fit", "description": "API", "year": 2025, "url": "https://github.com/x", "urlImage": "" }
+{ "name": "Job fit", "description": "API", "year": 2025, "url": "https://github.com/x", "demoUrl": "", "urlImage": "" }
 ```
 
 ### `PUT /projects/{id}` (con token) → `200`
 
 ```json
-{ "name": "Job fit API", "description": "API", "year": 2025, "url": "", "urlImage": "" }
+{ "name": "Job fit API", "description": "API", "year": 2025, "url": "", "demoUrl": "", "urlImage": "" }
 ```
 
 ### `DELETE /projects/{id}` (con token) → `200`, sin body
@@ -427,7 +428,8 @@ export interface Project {
   name: string;
   description: string | null;
   year: number; // 0 = sin año
-  url: string | null;
+  url: string | null; // GitHub
+  demoUrl: string | null; // sitio publicado
   urlImage: string | null;
 }
 
