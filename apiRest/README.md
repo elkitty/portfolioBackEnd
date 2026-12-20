@@ -2,6 +2,8 @@
 
 API REST en Spring Boot 2.7 + MySQL + JWT.
 
+**Endpoints y nombres de campos:** ver [API.md](API.md), el contrato entre el back y los fronts.
+
 ## Configuración: variables de entorno
 
 Las credenciales **no están en el repo**. La aplicación las lee de variables de entorno:
