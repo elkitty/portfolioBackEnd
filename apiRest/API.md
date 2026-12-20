@@ -259,6 +259,9 @@ Devuelve la skill editada. Si el id no existe: `404`.
 | `school` | texto | `"Argentina Programa"` | La institución. **No** `schoolEd`. |
 | `title` | texto | `"Desarrollo web fullstack"` | El título o curso. **No** `titleEd`. |
 | `urlImage` | texto | `"https://ejemplo.com/ap.png"` | Logo de la institución. |
+| `description` | texto o `null` | `"450+ horas\nProyecto final: portfolio"` | Detalles, **uno por línea**. |
+| `url` | texto o `null` | `"https://ejemplo.com/insignia"` | Link para verificar (insignia, certificado). |
+| `kind` | texto o `null` | `"course"` | `null` o `"main"` = formación principal; `"course"` = va en la lista de cursos. |
 | `start` | número entero | `2022` | Año de inicio. |
 | `end` | número entero | `2022` | Año de fin. **`0` = "actualidad"** (en curso). |
 | `persona` | `Persona` | | Solo en la respuesta. Ignorar. |
@@ -412,6 +415,9 @@ export interface Education {
   school: string;
   title: string;
   urlImage: string | null;
+  description: string | null; // uno por línea
+  url: string | null; // link para verificar
+  kind: "main" | "course" | null;
   start: number;
   end: number; // 0 = actualidad
 }

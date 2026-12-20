@@ -41,6 +41,9 @@ public class EducationService {
         existing.setStart(education.getStart());
         existing.setEnd(education.getEnd());
         existing.setUrlImage(education.getUrlImage());
+        existing.setDescription(education.getDescription());
+        existing.setUrl(education.getUrl());
+        existing.setKind(education.getKind());
         return educationRepository.save(existing);
     }
     

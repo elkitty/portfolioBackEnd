@@ -35,6 +35,15 @@ public class Education {
     private String school;
     private String urlImage;
     private String title;
+
+    // Detalles, uno por línea
+    @Column(columnDefinition = "TEXT")
+    private String description;
+    // Link para verificar (insignia, certificado)
+    private String url;
+    // null o "main" = formación principal; "course" = va en la lista de cursos
+    private String kind;
+
     @Column(nullable = true)
     private int start;
     @Column(nullable = true)
