@@ -51,6 +51,7 @@ public class ExperienceService {
         existingExperience.setStart(experience.getStart());
         existingExperience.setEnd(experience.getEnd());
         existingExperience.setUrlImage(experience.getUrlImage());
+        existingExperience.setDescription(experience.getDescription());
 
         // Guarda la experiencia actualizada en la base de datos
         return experienceRepository.save(existingExperience);

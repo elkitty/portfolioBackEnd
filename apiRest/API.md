@@ -299,6 +299,7 @@ Si el id no existe: `404`.
 | `id` | número | `1` | Lo pone el back. |
 | `position` | texto | `"Desarrolladora"` | El puesto. **No** `positionEx`. |
 | `mode` | texto | `"Remoto"` | Modalidad: remoto, presencial, híbrido… Texto libre. |
+| `description` | texto o `null` | `"Componentes en React, equipo ágil."` | Qué hiciste ahí. Hasta 1000 caracteres. |
 | `urlImage` | texto | `"https://ejemplo.com/empresa.png"` | Logo de la empresa. |
 | `start` | número entero | `2023` | Año de inicio. |
 | `end` | número entero | `0` | Año de fin. **`0` = "actualidad"**. |
@@ -311,7 +312,7 @@ Si el id no existe: `404`.
 ```json
 [
   { "id": 1, "urlImage": "https://ejemplo.com/empresa.png", "position": "Desarrolladora",
-    "mode": "Remoto", "start": 2023, "end": 0, "persona": { "...": "..." } }
+    "mode": "Remoto", "description": "Componentes en React, equipo ágil.", "start": 2023, "end": 0, "persona": { "...": "..." } }
 ]
 ```
 
@@ -418,6 +419,7 @@ export interface Experience {
   id: number;
   position: string;
   mode: string;
+  description: string | null;
   urlImage: string | null;
   start: number;
   end: number; // 0 = actualidad

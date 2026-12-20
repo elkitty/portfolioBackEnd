@@ -27,6 +27,10 @@ public class Experience implements Serializable {
     private String position;
     private String mode;
 
+    // Qué hiciste en ese trabajo (una o dos líneas)
+    @Column(length = 1000)
+    private String description;
+
     @Column(nullable = true)
     private int start;
     @Column(nullable = true)
