@@ -299,20 +299,21 @@ Si el id no existe: `404`.
 | `id` | número | `1` | Lo pone el back. |
 | `position` | texto | `"Desarrolladora"` | El puesto. **No** `positionEx`. |
 | `mode` | texto | `"Remoto"` | Modalidad: remoto, presencial, híbrido… Texto libre. |
-| `description` | texto o `null` | `"Componentes en React, equipo ágil."` | Qué hiciste ahí. Hasta 1000 caracteres. |
+| `company` | texto o `null` | `"D-Lab"` | Empresa. Si hay varios puestos en la misma empresa, el front los agrupa. |
+| `companyUrl` | texto o `null` | `"https://ejemplo.com"` | Web de la empresa. |
+| `description` | texto o `null` | `"Componentes en React\nEquipo ágil"` | Logros o tareas, **uno por línea** (`\n`). Hasta 2000 caracteres. |
 | `urlImage` | texto | `"https://ejemplo.com/empresa.png"` | Logo de la empresa. |
 | `start` | número entero | `2023` | Año de inicio. |
 | `end` | número entero | `0` | Año de fin. **`0` = "actualidad"**. |
 | `persona` | `Persona` | | Solo en la respuesta. Ignorar. |
 
-> No hay un campo para el nombre de la empresa: la empresa se ve solo por su logo (`urlImage`).
 
 ### `GET /experience`
 
 ```json
 [
   { "id": 1, "urlImage": "https://ejemplo.com/empresa.png", "position": "Desarrolladora",
-    "mode": "Remoto", "description": "Componentes en React, equipo ágil.", "start": 2023, "end": 0, "persona": { "...": "..." } }
+    "mode": "Remoto", "company": "Ejemplo SA", "companyUrl": "https://ejemplo.com", "description": "Componentes en React\nEquipo ágil", "start": 2023, "end": 0, "persona": { "...": "..." } }
 ]
 ```
 
@@ -419,7 +420,9 @@ export interface Experience {
   id: number;
   position: string;
   mode: string;
-  description: string | null;
+  company: string | null;
+  companyUrl: string | null;
+  description: string | null; // una tarea por línea
   urlImage: string | null;
   start: number;
   end: number; // 0 = actualidad
