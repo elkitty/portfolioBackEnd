@@ -27,25 +27,25 @@ public class SkillsController {
         this.sS = sS;
     }
 
-    @PostMapping("/add")
+    @PostMapping
     public ResponseEntity<Skill> createSkills(@RequestBody Skill skills) {
         Skill newSkills = sS.addSkills(skills);
         return new ResponseEntity<>(newSkills, HttpStatus.CREATED);
     }
 
-    @GetMapping("/all")
+    @GetMapping
     public ResponseEntity<List<Skill>> findSkills() {
         List<Skill> skillss = sS.findSkills();
         return new ResponseEntity<>(skillss, HttpStatus.OK);
     }
 
-    @PutMapping("/update/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Skill> updateSkills(@PathVariable("id") Integer id, @RequestBody Skill skills) {
         Skill updateSkills = sS.updateSkills(id, skills);
         return new ResponseEntity<>(updateSkills, HttpStatus.OK);
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteSkills(@PathVariable("id") Integer id) {
         sS.deleteSkills(id);
         return new ResponseEntity<>(HttpStatus.OK);

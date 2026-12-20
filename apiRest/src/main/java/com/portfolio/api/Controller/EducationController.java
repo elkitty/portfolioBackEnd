@@ -27,30 +27,25 @@ public class EducationController {
         this.eS = eS;
     }
 
-    @PostMapping("/add")
+    @PostMapping
     public ResponseEntity<Education> createEducation(@RequestBody Education education) {
         Education newEducation = eS.addEducation(education);
         return new ResponseEntity<>(newEducation, HttpStatus.CREATED);
     }
    
-    @GetMapping("/all")
+    @GetMapping
     public ResponseEntity<List<Education>> findEducation() {
         List<Education> educations = eS.findEducation();
         return new ResponseEntity<>(educations, HttpStatus.OK);
     }
 
-    @PutMapping("/update/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Education> updateEducation(@PathVariable("id") Integer id, @RequestBody Education education) {
         Education updateEducation = eS.updateEducation(id, education);
         return new ResponseEntity<>(updateEducation, HttpStatus.OK);
     }
-    
-//    @PostMapping("/update")
-//    public void updateEducation(@RequestBody Education education) {
-//        eS.addEducation(education);
-//    }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteEducation(@PathVariable("id") Integer id) {
         eS.deleteEducation(id);
         return new ResponseEntity<>(HttpStatus.OK);

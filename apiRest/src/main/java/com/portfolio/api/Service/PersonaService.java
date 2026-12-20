@@ -32,7 +32,7 @@ public class PersonaService {
     }
 
     // El portfolio es de una sola persona: la 1, la misma que muestra el header
-    // (GET /persona/1) y que edita PUT /persona/update. Si todavía no existe,
+    // (GET /persona/1) y que edita PUT /persona/1. Si todavía no existe,
     // lo nuevo se guarda sin persona en vez de fallar.
     public static final int OWNER_ID = 1;
 

@@ -25,7 +25,7 @@ public class PersonaController {
     @Autowired
     PersonaService personaService;
 
-    @GetMapping("/all")
+    @GetMapping
     @ResponseBody
     public List<Persona> findPersonas() {
         return personaService.findPersonas();
@@ -37,12 +37,7 @@ public class PersonaController {
         return personaService.findPersona(id);
     }
 
-//    @PutMapping("/update")
-//    public void updatePersona(@RequestBody Persona persona) {
-//        personaService.updatePersona(persona);
-//    }
-
-    @PostMapping("/add")
+    @PostMapping
     public void createPersona(@RequestBody Persona persona) {
         personaService.createPersona(persona);
     }
@@ -52,10 +47,10 @@ public class PersonaController {
         personaService.deletePersona(id);
     }
 
-    @PutMapping("/update")
-    public void updatePersona(@RequestBody Persona persona) {
-        // Buscar la persona existente con ID 1
-        Persona existingPersona = personaService.findPersona(1);
+    @PutMapping("/{id}")
+    public void updatePersona(@PathVariable Integer id, @RequestBody Persona persona) {
+        // Buscar la persona existente por el id de la URL (el portfolio usa la 1)
+        Persona existingPersona = personaService.findPersona(id);
 
         if (existingPersona != null) {
             // Actualizar los campos de la persona existente con los nuevos valores

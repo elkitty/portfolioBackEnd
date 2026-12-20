@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-// Mismas rutas que Skills y Educación: /all, /add, /update/{id}, /delete/{id}.
+// Rutas REST: la acción la dice el método HTTP (GET, POST, PUT, DELETE), no la URL.
 @RestController
 @RequestMapping("/projects")
 public class ProjectController {
@@ -25,22 +25,22 @@ public class ProjectController {
         this.projectService = projectService;
     }
 
-    @GetMapping("/all")
+    @GetMapping
     public ResponseEntity<List<Project>> findProjects() {
         return new ResponseEntity<>(projectService.findProjects(), HttpStatus.OK);
     }
 
-    @PostMapping("/add")
+    @PostMapping
     public ResponseEntity<Project> createProject(@RequestBody Project project) {
         return new ResponseEntity<>(projectService.addProject(project), HttpStatus.CREATED);
     }
 
-    @PutMapping("/update/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Project> updateProject(@PathVariable("id") Integer id, @RequestBody Project project) {
         return new ResponseEntity<>(projectService.updateProject(id, project), HttpStatus.OK);
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteProject(@PathVariable("id") Integer id) {
         projectService.deleteProject(id);
         return new ResponseEntity<>(HttpStatus.OK);

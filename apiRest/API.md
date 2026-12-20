@@ -27,7 +27,7 @@ Este documento es el acuerdo entre las dos partes. **Si un nombre o una ruta no 
 | Código | Qué significa acá |
 |---|---|
 | `200 OK` | Salió bien (leer, editar, borrar). |
-| `201 Created` | Se creó (todos los `/add` menos el de persona). |
+| `201 Created` | Se creó (todos los `POST` menos el de persona). |
 | `400 Bad Request` | El JSON está mal: por ejemplo, `"porcentaje": "mucho"` en vez de un número. |
 | `403 Forbidden` | Falta el token, está vencido o es inválido. **También** cuando el login falla. Este back nunca devuelve 401. |
 | `404 Not Found` | Editar un id que no existe (y `GET /experience/{id}` con un id que no existe). |
@@ -40,34 +40,34 @@ Este documento es el acuerdo entre las dos partes. **Si un nombre o una ruta no 
 | Recurso | Método | Ruta | Token | Manda | Devuelve |
 |---|---|---|---|---|---|
 | Login | POST | `/login` | No | `{ email, password }` | Token en la cabecera `Authorization` |
-| Persona | GET | `/persona/all` | No | — | `Persona[]` |
+| Persona | GET | `/persona` | No | — | `Persona[]` |
 | Persona | GET | `/persona/{id}` | No | — | `Persona` |
-| Persona | PUT | `/persona/update` | **Sí** | `PersonaInput` | Nada (200 vacío) |
-| Persona | POST | `/persona/add` | **Sí** | `PersonaInput` | Nada (200 vacío) |
+| Persona | PUT | `/persona/{id}` | **Sí** | `PersonaInput` | Nada (200 vacío) |
+| Persona | POST | `/persona` | **Sí** | `PersonaInput` | Nada (200 vacío) |
 | Persona | DELETE | `/persona/{id}` | **Sí** | — | Nada |
-| Skills | GET | `/skills/all` | No | — | `Skill[]` |
-| Skills | POST | `/skills/add` | **Sí** | `SkillInput` | `Skill` (201) |
-| Skills | PUT | `/skills/update/{id}` | **Sí** | `SkillInput` | `Skill` |
-| Skills | DELETE | `/skills/delete/{id}` | **Sí** | — | Nada |
-| Educación | GET | `/education/all` | No | — | `Education[]` |
-| Educación | POST | `/education/add` | **Sí** | `EducationInput` | `Education` (201) |
-| Educación | PUT | `/education/update/{id}` | **Sí** | `EducationInput` | `Education` |
-| Educación | DELETE | `/education/delete/{id}` | **Sí** | — | Nada |
-| Experiencia | GET | `/experience/all` | No | — | `Experience[]` |
+| Skills | GET | `/skills` | No | — | `Skill[]` |
+| Skills | POST | `/skills` | **Sí** | `SkillInput` | `Skill` (201) |
+| Skills | PUT | `/skills/{id}` | **Sí** | `SkillInput` | `Skill` |
+| Skills | DELETE | `/skills/{id}` | **Sí** | — | Nada |
+| Educación | GET | `/education` | No | — | `Education[]` |
+| Educación | POST | `/education` | **Sí** | `EducationInput` | `Education` (201) |
+| Educación | PUT | `/education/{id}` | **Sí** | `EducationInput` | `Education` |
+| Educación | DELETE | `/education/{id}` | **Sí** | — | Nada |
+| Experiencia | GET | `/experience` | No | — | `Experience[]` |
 | Experiencia | GET | `/experience/{id}` | No | — | `Experience` |
-| Experiencia | POST | `/experience/add` | **Sí** | `ExperienceInput` | `Experience` (201) |
+| Experiencia | POST | `/experience` | **Sí** | `ExperienceInput` | `Experience` (201) |
 | Experiencia | PUT | `/experience/{id}` | **Sí** | `ExperienceInput` | `Experience` |
 | Experiencia | DELETE | `/experience/{id}` | **Sí** | — | Nada |
-| Proyectos | GET | `/projects/all` | No | — | `Project[]` |
-| Proyectos | POST | `/projects/add` | **Sí** | `ProjectInput` | `Project` (201) |
-| Proyectos | PUT | `/projects/update/{id}` | **Sí** | `ProjectInput` | `Project` |
-| Proyectos | DELETE | `/projects/delete/{id}` | **Sí** | — | Nada |
+| Proyectos | GET | `/projects` | No | — | `Project[]` |
+| Proyectos | POST | `/projects` | **Sí** | `ProjectInput` | `Project` (201) |
+| Proyectos | PUT | `/projects/{id}` | **Sí** | `ProjectInput` | `Project` |
+| Proyectos | DELETE | `/projects/{id}` | **Sí** | — | Nada |
 
-> **Ojo con Experiencia:** sus rutas de editar y borrar son `/experience/{id}`, sin `update` ni `delete`. Las otras secciones usan `/update/{id}` y `/delete/{id}`. Es así en el back; no es un error del documento.
+> **Todas las secciones usan las mismas rutas.** La acción la dice el método HTTP, no la URL: `GET /x` lista, `POST /x` crea, `PUT /x/{id}` edita y `DELETE /x/{id}` borra. No hay `/all`, `/add`, `/update` ni `/delete` (se sacaron el 20/12/2026).
 
 **Reglas que valen para todos los recursos:**
 
-- **El `id` va en la URL, nunca en el body.** En `/add` el back ignora el `id` que mandes y crea uno nuevo. En `/update/{id}` usa el de la URL.
+- **El `id` va en la URL, nunca en el body.** En un `POST` el back ignora el `id` que mandes y crea uno nuevo. En un `PUT /x/{id}` usa el de la URL.
 - **Editar no duplica:** el back busca la fila por id, cambia los campos y guarda. Si el id no existe, responde 404.
 - **Editar reemplaza todos los campos:** si en un PUT no mandás un campo, queda vacío (`null` o `0`). Mandá siempre el objeto completo.
 - **Campos que faltan:** los textos quedan en `null` y los números en `0`. El back no valida nada más (ni largo, ni formato de URL).
@@ -151,7 +151,7 @@ Es la única persona del portfolio: la del header y "Sobre mí". Siempre es la *
 
 > **Dato útil:** `GET /persona/1` trae **todo el portfolio en una sola llamada**: los datos personales y las cuatro listas. Un front puede pedir solo esto al cargar la página.
 
-### `GET /persona/all`
+### `GET /persona`
 
 Devuelve una lista (con una sola persona).
 
@@ -185,9 +185,9 @@ Devuelve una lista (con una sola persona).
 
 Si el id no existe: `200` con el **body vacío** (no 404).
 
-### `PUT /persona/update` (con token)
+### `PUT /persona/{id}` (con token)
 
-Edita **siempre la persona 1**, sin importar el `id` que mandes. Solo cambia estos cinco campos:
+Ejemplo: `PUT /persona/1` (el portfolio siempre edita la persona 1). Usa el `id` de la URL, no el del body. Solo cambia estos cinco campos:
 
 ```json
 {
@@ -199,9 +199,9 @@ Edita **siempre la persona 1**, sin importar el `id` que mandes. Solo cambia est
 }
 ```
 
-**Responde `200` sin body.** Para ver el resultado, volvé a pedir `GET /persona/1`.
+**Responde `200` sin body**, también si el id no existe (no hace nada). Para ver el resultado, volvé a pedir `GET /persona/1`.
 
-### `POST /persona/add` y `DELETE /persona/{id}` (con token)
+### `POST /persona` y `DELETE /persona/{id}` (con token)
 
 Existen, pero el portfolio no los usa. No borres la persona 1: todo lo demás se asocia a ella.
 
@@ -219,7 +219,7 @@ Existen, pero el portfolio no los usa. No borres la persona 1: todo lo demás se
 | `porcentaje` | número entero | `70` | De 0 a 100 (el back no lo controla). |
 | `persona` | `Persona` | | Solo en la respuesta. Ignorar (ver [sección 9](#9-cosas-a-tener-en-cuenta)). |
 
-### `GET /skills/all`
+### `GET /skills`
 
 ```json
 [
@@ -227,7 +227,7 @@ Existen, pero el portfolio no los usa. No borres la persona 1: todo lo demás se
 ]
 ```
 
-### `POST /skills/add` (con token) → `201`
+### `POST /skills` (con token) → `201`
 
 ```json
 { "nombre": "Angular", "foto": "https://ejemplo.com/ng.png", "porcentaje": 60 }
@@ -235,9 +235,9 @@ Existen, pero el portfolio no los usa. No borres la persona 1: todo lo demás se
 
 Devuelve la skill creada, ya con su `id`.
 
-### `PUT /skills/update/{id}` (con token) → `200`
+### `PUT /skills/{id}` (con token) → `200`
 
-Ejemplo: `PUT /skills/update/2`
+Ejemplo: `PUT /skills/2`
 
 ```json
 { "nombre": "Angular 13", "foto": "https://ejemplo.com/ng.png", "porcentaje": 65 }
@@ -245,7 +245,7 @@ Ejemplo: `PUT /skills/update/2`
 
 Devuelve la skill editada. Si el id no existe: `404`.
 
-### `DELETE /skills/delete/{id}` (con token) → `200`, sin body
+### `DELETE /skills/{id}` (con token) → `200`, sin body
 
 ---
 
@@ -263,7 +263,7 @@ Devuelve la skill editada. Si el id no existe: `404`.
 | `end` | número entero | `2022` | Año de fin. **`0` = "actualidad"** (en curso). |
 | `persona` | `Persona` | | Solo en la respuesta. Ignorar. |
 
-### `GET /education/all`
+### `GET /education`
 
 ```json
 [
@@ -272,13 +272,13 @@ Devuelve la skill editada. Si el id no existe: `404`.
 ]
 ```
 
-### `POST /education/add` (con token) → `201`
+### `POST /education` (con token) → `201`
 
 ```json
 { "school": "UTN", "title": "Técnico", "urlImage": "", "start": 2024, "end": 0 }
 ```
 
-### `PUT /education/update/{id}` (con token) → `200`
+### `PUT /education/{id}` (con token) → `200`
 
 ```json
 { "school": "UTN FRBA", "title": "Técnico", "urlImage": "", "start": 2024, "end": 2025 }
@@ -286,7 +286,7 @@ Devuelve la skill editada. Si el id no existe: `404`.
 
 Si el id no existe: `404`.
 
-### `DELETE /education/delete/{id}` (con token) → `200`, sin body
+### `DELETE /education/{id}` (con token) → `200`, sin body
 
 ---
 
@@ -306,7 +306,7 @@ Si el id no existe: `404`.
 
 > No hay un campo para el nombre de la empresa: la empresa se ve solo por su logo (`urlImage`).
 
-### `GET /experience/all`
+### `GET /experience`
 
 ```json
 [
@@ -319,7 +319,7 @@ Si el id no existe: `404`.
 
 Una sola experiencia. Si no existe: `404`. (Es la única sección que tiene este endpoint.)
 
-### `POST /experience/add` (con token) → `201`
+### `POST /experience` (con token) → `201`
 
 ```json
 { "position": "Dev", "mode": "Híbrido", "urlImage": "", "start": 2024, "end": 0 }
@@ -327,15 +327,11 @@ Una sola experiencia. Si no existe: `404`. (Es la única sección que tiene este
 
 ### `PUT /experience/{id}` (con token) → `200`
 
-Ojo: **sin** `/update/`.
-
 ```json
 { "position": "Dev Sr", "mode": "Híbrido", "urlImage": "", "start": 2024, "end": 2025 }
 ```
 
 ### `DELETE /experience/{id}` (con token) → `200`, sin body
-
-Ojo: **sin** `/delete/`.
 
 ---
 
@@ -354,7 +350,7 @@ Ojo: **sin** `/delete/`.
 
 Proyectos es la única sección que **no** trae `persona` en la respuesta.
 
-### `GET /projects/all`
+### `GET /projects`
 
 ```json
 [
@@ -363,19 +359,19 @@ Proyectos es la única sección que **no** trae `persona` en la respuesta.
 ]
 ```
 
-### `POST /projects/add` (con token) → `201`
+### `POST /projects` (con token) → `201`
 
 ```json
 { "name": "Job fit", "description": "API", "year": 2025, "url": "https://github.com/x", "urlImage": "" }
 ```
 
-### `PUT /projects/update/{id}` (con token) → `200`
+### `PUT /projects/{id}` (con token) → `200`
 
 ```json
 { "name": "Job fit API", "description": "API", "year": 2025, "url": "", "urlImage": "" }
 ```
 
-### `DELETE /projects/delete/{id}` (con token) → `200`, sin body
+### `DELETE /projects/{id}` (con token) → `200`, sin body
 
 ---
 
@@ -388,7 +384,7 @@ Todo esto se comprobó probando el back. Son detalles del back actual, no errore
 3. **El login fallido da `403`, no `401`.** Lo mismo un token vencido o inválido. El front tiene que tratar `403` como "sesión vencida" (el interceptor de Angular ya lo hace).
 4. **Borrar un id que no existe da `500`**, no `404`.
 5. **`GET /persona/{id}` con un id que no existe da `200` vacío**, no `404`.
-6. **`PUT /persona/update` no devuelve nada** y siempre edita la persona 1.
+6. **`PUT /persona/{id}` no devuelve nada.** El portfolio usa siempre la persona 1.
 7. **`/logout` no sirve** (responde `302`). Cerrar sesión es borrar el token.
 8. **`end: 0` significa "actualidad"** en Educación y Experiencia. Es una convención del front: el back solo guarda el número.
 9. **Los años son números**, no fechas: `2024`, no `"2024-03-01"`.
@@ -478,13 +474,13 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   });
   if (res.status === 403) localStorage.removeItem("portfolio_token"); // sesión vencida
   if (!res.ok) throw new Error(`${res.status} en ${path}`);
-  const text = await res.text();               // DELETE y PUT /persona/update vienen vacíos
+  const text = await res.text();               // DELETE y PUT /persona/{id} vienen vacíos
   return (text ? JSON.parse(text) : undefined) as T;
 }
 
 // Ejemplos:
 // const persona = await api<Persona>("/persona/1");
-// const nueva = await api<Skill>("/skills/add", { method: "POST", body: JSON.stringify(input) });
+// const nueva = await api<Skill>("/skills", { method: "POST", body: JSON.stringify(input) });
 // await api<Experience>(`/experience/${id}`, { method: "PUT", body: JSON.stringify(input) });
 ```
 
@@ -499,7 +495,7 @@ Es la herramienta que hubiera encontrado el error de 2022 en cinco minutos.
 1. Abrí el portfolio en el navegador y apretá **F12** (o clic derecho → Inspeccionar).
 2. Andá a la pestaña **Red** (*Network*) y filtrá por **Fetch/XHR**.
 3. Recargá la página. Aparece un renglón por cada pedido al back.
-4. Hacé clic en uno, por ejemplo `all` de `/education/all`:
+4. Hacé clic en uno, por ejemplo `education`:
    - **Encabezados** (*Headers*): la URL, el método y el código (200, 403…). Ahí ves si mandaste `Authorization`.
    - **Carga útil** (*Payload*): lo que mandó el front, en un POST o PUT.
    - **Respuesta** / **Vista previa** (*Response* / *Preview*): lo que devolvió el back.
@@ -520,7 +516,7 @@ Lo mismo con curl, desde la terminal:
 
 ```bash
 # Leer (no pide token)
-curl http://localhost:8080/skills/all
+curl http://localhost:8080/skills
 
 # Login: -i muestra las cabeceras, ahí viene el token
 curl -i -X POST http://localhost:8080/login \
@@ -528,7 +524,7 @@ curl -i -X POST http://localhost:8080/login \
   -d '{"email":"admin@ejemplo.com","password":"admin1234"}'
 
 # Crear una skill con el token
-curl -X POST http://localhost:8080/skills/add \
+curl -X POST http://localhost:8080/skills \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer eyJ..." \
   -d '{"nombre":"React","foto":"","porcentaje":50}'
@@ -536,7 +532,7 @@ curl -X POST http://localhost:8080/skills/add \
 
 ### Cuando algo no anda: la lista de control
 
-1. ¿La **ruta** es exactamente la de la [tabla](#2-resumen-de-todos-los-endpoints)? (Ojo con Experiencia.)
+1. ¿La **ruta** es exactamente la de la [tabla](#2-resumen-de-todos-los-endpoints)? (Siempre `/x` o `/x/{id}`, sin `/all`, `/add`, `/update` ni `/delete`.)
 2. ¿El **método** es el correcto? (POST para crear, PUT para editar.)
 3. ¿Los **nombres de los campos** son exactamente los de este documento, con mayúsculas y minúsculas?
 4. ¿Mandaste el **token** en un POST, PUT o DELETE? ¿Responde 403?

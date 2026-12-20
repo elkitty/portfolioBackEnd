@@ -23,7 +23,7 @@ public class ExperienceController {
     @Autowired
     private ExperienceService experienceService;
 
-    @GetMapping("/all")
+    @GetMapping
     public List<Experience> findAllExperiences() {
         List<Experience> experiences = this.experienceService.findAllExperiences();
         return experiences;
@@ -39,7 +39,7 @@ public class ExperienceController {
         }
     }
 
-    @PostMapping("/add")
+    @PostMapping
     public ResponseEntity<Experience> createExperience(@RequestBody Experience experience) {
         logger.info("URL de Imagen recibida: {}", experience.getUrlImage());
         Experience newExperience = experienceService.addExperience(experience);
