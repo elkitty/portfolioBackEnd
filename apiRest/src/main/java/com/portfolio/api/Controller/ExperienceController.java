@@ -13,7 +13,6 @@ import static org.hibernate.annotations.common.util.impl.LoggerFactory.logger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/experience")
 public class ExperienceController {

@@ -20,7 +20,7 @@ Este documento es el acuerdo entre las dos partes. **Si un nombre o una ruta no 
 | **Leer (GET)** | Público. No pide token. |
 | **Crear, editar, borrar (POST, PUT, DELETE)** | Piden token. |
 | **Cómo se manda el token** | Cabecera `Authorization: Bearer <token>` |
-| **Orígenes permitidos (CORS)** | Solo `http://localhost:4200` (el front de Angular). Ver [sección 9](#9-cosas-a-tener-en-cuenta). |
+| **Orígenes permitidos (CORS)** | `http://localhost:4200` (Angular) y `http://localhost:3000` (Next.js). Se cambian con la variable `CORS_ORIGINS`. Ver [sección 9](#9-cosas-a-tener-en-cuenta). |
 
 ### Los códigos de respuesta que vas a ver
 
@@ -379,7 +379,7 @@ Proyectos es la única sección que **no** trae `persona` en la respuesta.
 
 Todo esto se comprobó probando el back. Son detalles del back actual, no errores del documento.
 
-1. **CORS solo acepta `http://localhost:4200`.** El front de Next.js corre en `http://localhost:3000`, así que el navegador va a bloquear sus pedidos. Antes de empezar con Next.js hay que agregar ese origen en `CorsConfig.java` (o hacer los pedidos desde el servidor de Next, que no pasa por CORS).
+1. **CORS acepta `http://localhost:4200` y `http://localhost:3000`.** Está configurado en un solo lugar, `CorsConfig.java`. Para publicar un front en otro dominio, poné la lista en la variable `CORS_ORIGINS`, separada por comas (por ejemplo `CORS_ORIGINS=http://localhost:3000,https://mi-portfolio.vercel.app`).
 2. **Skills, Educación y Experiencia traen `persona` completa adentro de cada ítem**, con todas sus listas. Es información repetida: el front la ignora. Proyectos no la trae.
 3. **El login fallido da `403`, no `401`.** Lo mismo un token vencido o inválido. El front tiene que tratar `403` como "sesión vencida" (el interceptor de Angular ya lo hace).
 4. **Borrar un id que no existe da `500`**, no `404`.
