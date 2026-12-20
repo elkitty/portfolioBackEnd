@@ -47,4 +47,7 @@ public class Persona implements Serializable {
     @JsonIgnoreProperties("persona")
     private List<Experience> experienceList;
 
+    @OneToMany(mappedBy = "persona")
+    private List<Project> projectList;
+
 }

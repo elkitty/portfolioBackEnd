@@ -15,13 +15,18 @@ import java.util.Optional;
 public class ExperienceService {
 
     private final ExperienceRepository experienceRepository;
+    private final PersonaService personaService;
 
     @Autowired
-    public ExperienceService(ExperienceRepository experienceRepository) {
+    public ExperienceService(ExperienceRepository experienceRepository, PersonaService personaService) {
         this.experienceRepository = experienceRepository;
+        this.personaService = personaService;
     }
 
+    // Lo nuevo queda asociado a la persona dueña del portfolio.
     public Experience addExperience(Experience experience) {
+        experience.setId(null);
+        experience.setPersona(personaService.findOwner());
         return experienceRepository.save(experience);
     }
 

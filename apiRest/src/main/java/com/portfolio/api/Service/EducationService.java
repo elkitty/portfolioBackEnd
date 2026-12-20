@@ -12,13 +12,18 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class EducationService {
     private final EducationRepository educationRepository;
+    private final PersonaService personaService;
 
     @Autowired
-    public EducationService(EducationRepository educationRepository) {
+    public EducationService(EducationRepository educationRepository, PersonaService personaService) {
         this.educationRepository = educationRepository;
+        this.personaService = personaService;
     }
     
+    // Lo nuevo queda asociado a la persona dueña del portfolio.
     public Education addEducation(Education education) {
+        education.setId(null);
+        education.setPersona(personaService.findOwner());
         return educationRepository.save(education);
     }
     

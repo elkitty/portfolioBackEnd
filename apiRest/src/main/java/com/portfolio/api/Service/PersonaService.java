@@ -31,6 +31,15 @@ public class PersonaService {
         return personaRepo.findById(id).orElse(null);
     }
 
+    // El portfolio es de una sola persona: la 1, la misma que muestra el header
+    // (GET /persona/1) y que edita PUT /persona/update. Si todavía no existe,
+    // lo nuevo se guarda sin persona en vez de fallar.
+    public static final int OWNER_ID = 1;
+
+    public Persona findOwner() {
+        return findPersona(OWNER_ID);
+    }
+
     public Persona updatePersona(Persona persona) {
         return personaRepo.save(persona);
     }

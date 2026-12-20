@@ -12,13 +12,18 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class SkillsService {
     private final SkillsRepository skillsRepository;
+    private final PersonaService personaService;
 
     @Autowired
-    public SkillsService(SkillsRepository skillsRepository) {
+    public SkillsService(SkillsRepository skillsRepository, PersonaService personaService) {
         this.skillsRepository = skillsRepository;
+        this.personaService = personaService;
     }
     
+    // Lo nuevo queda asociado a la persona dueña del portfolio.
     public Skill addSkills(Skill skills) {
+        skills.setId(null);
+        skills.setPersona(personaService.findOwner());
         return skillsRepository.save(skills);
     }
     
